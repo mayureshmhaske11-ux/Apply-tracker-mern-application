@@ -2,7 +2,7 @@
 
 A personal MERN job application tracker for students juggling internship deadlines. Record each company and role, update the hiring stage, and use **Due only** to find follow-ups that need attention today.
 
-![Dashboard with six fictional applications](docs/dashboard.png)
+![Dashboard with six fictional applications](docs/dashboard-v3.png)
 
 ## Quick start
 
