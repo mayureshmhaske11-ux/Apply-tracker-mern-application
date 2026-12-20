@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #162740;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+}
+header,
+.panel,
+article,
+dialog {
+  background: white;
+  border: 1px solid #dde4eb;
+}
+nav,
+main {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+nav,
+section,
+.company,
+.filters,
+nav strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav,
+section {
+  justify-content: space-between;
+}
+nav {
+  height: 68px;
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  background: #e4edff;
+  color: #335ac2;
+  font-weight: 700;
+}
+nav i,
+.primary {
+  background: #205bd4;
+  color: white;
+  border: none;
+}
+main {
+  padding: 34px 0;
+}
+h1,
+h2 {
+  letter-spacing: -1px;
+  margin: 0 0 4px;
+}
+h1 {
+  font-size: 32px;
+}
+small,
+section span,
+article {
+  color: #5b6d84;
+}
+small {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+button,
+select,
+input,
+textarea {
+  border: 1px solid #d7dfe9;
+  background: white;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  padding: 10px 14px;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+  font-size: 14px;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.6;
+}
+.primary {
+  padding: 13px 19px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+article,
+.panel,
+dialog {
+  border-radius: 16px;
+  box-shadow: 0 3px 7px #182f4f05;
+}
+article {
+  padding: 18px 22px;
+  font-weight: 500;
+  font-size: 14px;
+}
+b {
+  display: block;
+  font-size: 30px;
+  color: #172c48;
+  margin-top: 4px;
+}
+article:nth-child(2) b {
+  color: #714ac7;
+}
+article:nth-child(3) b {
+  color: #007b60;
+}
+article:last-child b,
+.due {
+  color: #b04a0c;
+}
+.filters {
+  padding: 20px;
+}
+.filters input {
+  flex: 1;
+}
+[aria-pressed="true"] {
+  background: #fff0df;
+  border-color: #e69042;
+}
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 145px;
+  gap: 10px;
+  padding: 15px 22px;
+  align-items: center;
+  border-top: 1px solid #e9edf2;
+  font-size: 14px;
+}
+.heading {
+  background: #f8fafc;
+  color: #61728b;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-block: 11px;
+}
+.row > :last-child {
+  text-align: right;
+}
+.company {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.row:nth-child(even) i {
+  background: #e7f6ef;
+  color: #127858;
+}
+.row:nth-child(3n) i {
+  background: #f2eafa;
+  color: #7346b1;
+}
+.row button {
+  padding: 6px 10px;
+  color: #2557bc;
+  border: none;
+}
+.row .delete,
+[role="alert"] {
+  color: #b73547;
+}
+em {
+  display: inline-block;
+  font: 600 13px system-ui;
+  border-radius: 20px;
+  padding: 5px 11px;
+  background: #eaf1ff;
+  color: #2753b2;
+}
+.Interview {
+  background: #f2eaff;
+  color: #7242bb;
+}
+.Selected {
+  background: #def7ee;
+  color: #02664c;
+}
+.Shortlisted {
+  background: #fff1d8;
+  color: #895300;
+}
+.Rejected {
+  background: #f1f2f5;
+  color: #586477;
+}
+p {
+  text-align: center;
+  padding: 12px;
+}
+dialog {
+  color: inherit;
+  padding: 26px;
+  width: min(440px, 94%);
+}
+dialog::backdrop {
+  background: #10234570;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 15px 0;
+}
+label > * {
+  font-weight: 400;
+  width: 100%;
+}
+textarea {
+  resize: vertical;
+}
+@media (max-width: 760px) {
+  .stats,
+  .row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  main > section,
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters input {
+    flex-basis: 100%;
+  }
+  .filters select {
+    flex: 1;
+  }
+  .row {
+    padding: 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .row > div:nth-child(2) {
+    text-align: right;
+  }
+  .heading {
+    display: none;
+  }
+  nav small {
+    max-width: 115px;
+    text-align: right;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  article {
+    padding: 13px;
+  }
+  .company i {
+    display: none;
+  }
+  .row button {
+    padding: 6px;
+  }
+}
