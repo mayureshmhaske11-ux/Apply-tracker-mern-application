@@ -142,9 +142,10 @@ article:last-child b,
 }
 .filters {
   padding: 20px;
+  flex-wrap: wrap;
 }
 .filters input {
-  flex: 1;
+  flex: 1 1 220px;
 }
 [aria-pressed="true"] {
   background: #fff0df;
@@ -248,12 +249,16 @@ textarea {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  main > section,
-  .filters {
+  main > section {
     flex-wrap: wrap;
   }
-  .filters input {
+  .filters input,
+  .filters .sort {
     flex-basis: 100%;
+  }
+  .filters .sort {
+    padding-inline: 6px;
+    font-size: 14px;
   }
   .filters select {
     flex: 1;

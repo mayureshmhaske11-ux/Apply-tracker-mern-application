@@ -22,6 +22,27 @@ export function isDue(item, today) {
   );
 }
 
+const companyOrder = new Intl.Collator(undefined, { sensitivity: "accent" });
+
+export function sortApplications(rows, mode) {
+  if (mode === "companyAsc" || mode === "companyDesc") {
+    const direction = mode === "companyAsc" ? 1 : -1;
+    return [...rows].sort(
+      (a, b) => direction * companyOrder.compare(a.company, b.company),
+    );
+  }
+  if (mode === "earliest" || mode === "latest") {
+    const direction = mode === "earliest" ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      if (!a.nextDate || !b.nextDate)
+        return Number(Boolean(b.nextDate)) - Number(Boolean(a.nextDate));
+      return direction * a.nextDate.localeCompare(b.nextDate);
+    });
+  }
+  // The stores already return the most recently updated rows first.
+  return rows;
+}
+
 export function validate(data) {
   if (!data || typeof data !== "object") return "Provide an application.";
   for (const [field, limit] of Object.entries({
