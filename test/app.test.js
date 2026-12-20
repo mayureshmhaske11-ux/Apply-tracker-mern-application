@@ -4,7 +4,7 @@ import { once } from "node:events";
 import mongoose from "mongoose";
 import { createApp } from "../server/app.js";
 import { memoryStore, mongoStore } from "../server/store.js";
-import { isDue, validate } from "../client/shared.js";
+import { isDue, sortApplications, validate } from "../client/shared.js";
 
 const sample = {
   company: " Test Co ",
@@ -13,6 +13,31 @@ const sample = {
   status: "Applied",
   nextDate: "2026-12-18",
 };
+test("sorting preserves ties, undated order and the original recency order", () => {
+  const rows = Object.freeze([
+    { company: "Beta", nextDate: "" },
+    { company: "alpha", nextDate: "2026-12-20" },
+    { company: "Zulu", nextDate: "2026-11-30" },
+    { company: "Alpha", nextDate: "2026-11-30" },
+    { company: "Delta" },
+  ].map((row) => Object.freeze(row)));
+  const order = (mode) => sortApplications(rows, mode).map((row) => rows.indexOf(row));
+  assert.deepEqual(order("companyAsc"), [1, 3, 0, 4, 2]);
+  assert.deepEqual(order("companyDesc"), [2, 4, 0, 1, 3]);
+  assert.deepEqual(order("earliest"), [2, 3, 1, 0, 4]);
+  assert.deepEqual(order("latest"), [1, 2, 3, 0, 4]);
+  assert.deepEqual(order("recent"), [0, 1, 2, 3, 4]);
+});
+
+test("sorting works on filtered and empty results", () => {
+  const earlier = { ...sample, nextDate: "2026-12-10" };
+  const rows = [sample, { ...sample, status: "Selected" }, earlier];
+  const due = rows.filter((row) => isDue(row, "2026-12-18"));
+  assert.deepEqual(sortApplications(due, "earliest"), [earlier, sample]);
+  assert.deepEqual(due, [sample, earlier]);
+  assert.deepEqual(sortApplications([], "companyAsc"), []);
+});
+
 test("dates, required fields and allowed statuses", () => {
   assert.equal(validate(sample), "");
   for (const bad of [

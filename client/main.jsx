@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { isDue, localDay, stages } from "./shared";
+import { isDue, localDay, sortApplications, stages } from "./shared";
 import Editor from "./Editor";
 import "./style.css";
 
@@ -23,6 +23,7 @@ function App() {
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState("");
   const [dueOnly, setDueOnly] = useState(false);
+  const [sortMode, setSortMode] = useState("recent");
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -71,7 +72,7 @@ function App() {
       setBusy(false);
     }
   }
-  const visible = items.filter(
+  const filtered = items.filter(
     (x) =>
       (!stage || x.status === stage) &&
       (!dueOnly || isDue(x, today)) &&
@@ -79,6 +80,7 @@ function App() {
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
+  const visible = sortApplications(filtered, sortMode);
   const stats = [
     ["Total applications", items.length],
     ["Interviews", items.filter((x) => x.status === "Interview").length],
@@ -138,6 +140,18 @@ function App() {
             <button aria-pressed={dueOnly} onClick={() => setDueOnly(!dueOnly)}>
               Due only
             </button>
+            <select
+              className="sort"
+              aria-label="Sort applications"
+              value={sortMode}
+              onChange={(event) => setSortMode(event.target.value)}
+            >
+              <option value="recent">Recently Updated</option>
+              <option value="companyAsc">Company Name (A-Z)</option>
+              <option value="companyDesc">Company Name (Z-A)</option>
+              <option value="earliest">Next Action Date (Earliest First)</option>
+              <option value="latest">Next Action Date (Latest First)</option>
+            </select>
           </div>
           {error && (
             <p role="alert">
